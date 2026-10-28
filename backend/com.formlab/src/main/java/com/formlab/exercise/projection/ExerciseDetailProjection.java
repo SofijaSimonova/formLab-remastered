@@ -15,4 +15,6 @@ public interface ExerciseDetailProjection {
     String getInstructions();
 
     ExerciseTrackingType getTrackingType();
+
+    String getAnimationReference();
 }

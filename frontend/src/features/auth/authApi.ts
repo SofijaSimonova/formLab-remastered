@@ -38,3 +38,15 @@ export async function changePassword(
         request,
     )
 }
+
+export async function refreshAccessToken(): Promise<LoginResponse> {
+    const response = await apiClient.post<LoginResponse>(
+        '/api/auth/refresh',
+    )
+
+    return response.data
+}
+
+export async function logout(): Promise<void> {
+    await apiClient.post('/api/auth/logout')
+}

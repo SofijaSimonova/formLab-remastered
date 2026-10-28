@@ -23,6 +23,9 @@ public record CreateExerciseRequest(
         @NotNull
         ExerciseTrackingType trackingType,
 
+        @Size(max = 150)
+        String animationReference,
+
         @NotNull
         Set<UUID> bodyPartIds,
 

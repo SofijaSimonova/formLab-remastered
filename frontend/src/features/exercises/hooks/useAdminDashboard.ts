@@ -227,7 +227,7 @@ export function useAdminDashboard() {
         focusBodyPartId: string,
         name: string,
         description: string,
-        animationReference: string,
+        animationReference: string | null,
     ) {
         if (!editingExerciseId) {
             return
@@ -248,7 +248,7 @@ export function useAdminDashboard() {
         variationId: string,
         name: string,
         description: string,
-        animationReference: string,
+        animationReference: string | null,
     ) {
         if (!editingExerciseId) {
             return

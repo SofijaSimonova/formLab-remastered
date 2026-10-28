@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 
 import { useExercise } from '../../features/exercises/hooks/useExercise'
 import { useExerciseAlternatives } from '../../features/exercises/hooks/useExerciseAlternatives'
-
+import { ExerciseAnimationViewer } from '../../features/exercises/components/ExerciseAnimationViewer'
 import './ExerciseDetailPage.css'
 import { ErrorState } from '../../components/ErrorState'
 import '../../components/shared.css'
@@ -49,6 +49,10 @@ export function ExerciseDetailPage() {
             (variation) => variation.id === selectedVariationId,
         ) ?? exercise?.focusVariations[0]
 
+    const animationReference =
+        selectedVariation?.animationReference ||
+        exercise.animationReference
+
     return (
         <div className="exercise-detail-page">
 
@@ -71,9 +75,12 @@ export function ExerciseDetailPage() {
 
 
                     <section className="exercise-detail-preview">
-                        <div className="exercise-detail-preview-placeholder">
-                            <span>EXERCISE PREVIEW</span>
-                        </div>
+                        <ExerciseAnimationViewer
+                            exercise={{
+                                ...exercise,
+                                animationReference,
+                            }}
+                        />
                     </section>
 
 
@@ -148,7 +155,7 @@ export function ExerciseDetailPage() {
                 {/* RIGHT SIDEBAR */}
                 <aside className="exercise-detail-sidebar">
 
-                    {/* TITLE */}
+                {/* TITLE */}
                     <section className="exercise-detail-title">
                         <h1>{exercise.name}</h1>
 

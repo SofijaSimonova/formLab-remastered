@@ -1,4 +1,7 @@
+import { useState } from 'react'
+
 import type { ReferenceResponse } from '../types/exercise.types'
+import { BodyExplorerModel } from './BodyExplorerModel'
 
 interface BodyExplorerProps {
     bodyParts: ReferenceResponse[]
@@ -11,6 +14,9 @@ export function BodyExplorer({
                                  selectedBodyPartId,
                                  onSelectBodyPart,
                              }: BodyExplorerProps) {
+    const [view, setView] =
+        useState<'front' | 'back'>('front')
+
     return (
         <aside className="exercises-body-explorer">
             <div className="exercises-body-explorer-header">
@@ -19,39 +25,37 @@ export function BodyExplorer({
                 <div className="exercises-body-explorer-view-toggle">
                     <button
                         type="button"
-                        className="exercises-body-explorer-view-active"
+                        className={
+                            view === 'front'
+                                ? 'exercises-body-explorer-view-active'
+                                : ''
+                        }
+                        onClick={() => setView('front')}
                     >
                         Front
                     </button>
 
-                    <button type="button">
+                    <button
+                        type="button"
+                        className={
+                            view === 'back'
+                                ? 'exercises-body-explorer-view-active'
+                                : ''
+                        }
+                        onClick={() => setView('back')}
+                    >
                         Back
                     </button>
                 </div>
             </div>
 
             <div className="exercises-body-explorer-model">
-                <div className="exercises-body-explorer-placeholder">
-                    <span>3D BODY MODEL</span>
-
-                    {bodyParts.map((bodyPart) => (
-                        <button
-                            key={bodyPart.id}
-                            type="button"
-                            className={`exercises-body-part-point ${
-                                selectedBodyPartId === bodyPart.id
-                                    ? 'exercises-body-part-selected'
-                                    : ''
-                            }`}
-                            onClick={() =>
-                                onSelectBodyPart(bodyPart.id)
-                            }
-                        >
-                            <span />
-                            <small>{bodyPart.name}</small>
-                        </button>
-                    ))}
-                </div>
+                <BodyExplorerModel
+                    bodyParts={bodyParts}
+                    selectedBodyPartId={selectedBodyPartId}
+                    onSelectBodyPart={onSelectBodyPart}
+                    view={view}
+                />
             </div>
         </aside>
     )

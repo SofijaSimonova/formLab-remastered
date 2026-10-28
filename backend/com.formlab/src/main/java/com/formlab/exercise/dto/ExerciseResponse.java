@@ -11,8 +11,9 @@ public record ExerciseResponse(
         String description,
         String instructions,
         List<ReferenceResponse> bodyParts,
-        List<ReferenceResponse> equipment,
+        List<EquipmentReferenceResponse> equipment,
         ExerciseTrackingType trackingType,
+        String animationReference,
         List<ExerciseFocusVariationResponse> focusVariations
 ) {
 }

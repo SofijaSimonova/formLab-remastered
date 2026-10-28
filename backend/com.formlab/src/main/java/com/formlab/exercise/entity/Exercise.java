@@ -59,4 +59,7 @@ public class Exercise {
     @Enumerated(EnumType.STRING)
     @Column(name = "tracking_type", nullable = false, length = 20)
     private ExerciseTrackingType trackingType;
+
+    @Column(name = "animation_reference", length = 150)
+    private String animationReference;
 }

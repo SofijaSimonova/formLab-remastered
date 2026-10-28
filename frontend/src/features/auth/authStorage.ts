@@ -1,13 +1,17 @@
-const TOKEN_KEY = 'formlab_token'
+// The access token lives in memory only, never in localStorage/sessionStorage.
+// It is short-lived (15 min) and re-established on page load via a silent
+// call to /api/auth/refresh, which relies on the long-lived refresh token
+// sitting in an HTTP-only cookie the browser sends automatically.
+let accessToken: string | null = null
 
 export function getToken(): string | null {
-    return localStorage.getItem(TOKEN_KEY)
+    return accessToken
 }
 
 export function setToken(token: string): void {
-    localStorage.setItem(TOKEN_KEY, token)
+    accessToken = token
 }
 
 export function removeToken(): void {
-    localStorage.removeItem(TOKEN_KEY)
+    accessToken = null
 }

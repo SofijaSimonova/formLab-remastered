@@ -22,4 +22,7 @@ public class Equipment {
 
     @Column(nullable = false, unique = true, length = 100)
     private String name;
+
+    @Column(name = "model_reference", length = 150)
+    private String modelReference;
 }

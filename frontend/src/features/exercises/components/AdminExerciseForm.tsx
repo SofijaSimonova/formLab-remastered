@@ -43,13 +43,13 @@ interface AdminExerciseFormProps {
         focusBodyPartId: string,
         name: string,
         description: string,
-        animationReference: string,
+        animationReference: string | null,
     ) => void
     onUpdateFocusVariation: (
         variationId: string,
         name: string,
         description: string,
-        animationReference: string,
+        animationReference: string | null,
     ) => void
     onDeleteFocusVariation: (
         variationId: string,
@@ -88,6 +88,8 @@ export function AdminExerciseForm({
             instructions: exercise?.instructions ?? '',
             trackingType:
                 exercise?.trackingType ?? 'WEIGHT',
+            animationReference:
+                exercise?.animationReference ?? '',
             bodyPartIds:
                 exercise?.bodyParts.map(
                     (bodyPart) => bodyPart.id,
@@ -199,6 +201,8 @@ export function AdminExerciseForm({
             description: values.description.trim(),
             instructions: values.instructions.trim(),
             trackingType: values.trackingType,
+            animationReference:
+                values.animationReference.trim() || null,
             bodyPartIds: values.bodyPartIds,
             equipmentIds: values.equipmentIds,
             tagIds: values.tagIds,
@@ -263,14 +267,14 @@ export function AdminExerciseForm({
                 editingVariationId,
                 variationName.trim(),
                 variationDescription.trim(),
-                variationAnimationReference.trim(),
+                variationAnimationReference.trim() || null,
             )
         } else {
             onAddFocusVariation(
                 variationFocusBodyPartId,
                 variationName.trim(),
                 variationDescription.trim(),
-                variationAnimationReference.trim(),
+                variationAnimationReference.trim() || null,
             )
         }
 
@@ -335,6 +339,21 @@ export function AdminExerciseForm({
                     maxLength={10000}
                     disabled={isSaving}
                     {...register('instructions')}
+                />
+            </div>
+
+            <div className="admin-dashboard-form-field">
+                <label htmlFor="admin-dashboard-animation-reference">
+                    Animation reference
+                </label>
+
+                <input
+                    id="admin-dashboard-animation-reference"
+                    type="text"
+                    maxLength={150}
+                    placeholder="e.g. barbell-bench-press"
+                    disabled={isSaving}
+                    {...register('animationReference')}
                 />
             </div>
 

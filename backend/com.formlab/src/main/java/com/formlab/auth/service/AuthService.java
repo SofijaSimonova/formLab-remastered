@@ -2,7 +2,6 @@ package com.formlab.auth.service;
 
 import com.formlab.auth.dto.ChangePasswordRequest;
 import com.formlab.auth.dto.LoginRequest;
-import com.formlab.auth.dto.LoginResponse;
 import com.formlab.auth.dto.RegisterRequest;
 import com.formlab.auth.entity.UserCredential;
 import com.formlab.auth.repository.UserCredentialRepository;
@@ -27,6 +26,7 @@ public class AuthService {
 
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
+    private final RefreshTokenService refreshTokenService;
     private final AppUserRepository appUserRepository;
     private final UserCredentialRepository userCredentialRepository;
     private final AppUserMapper appUserMapper;
@@ -34,17 +34,20 @@ public class AuthService {
 
     public AuthService(
             AuthenticationManager authenticationManager,
-            JwtService jwtService, AppUserRepository appUserRepository, UserCredentialRepository userCredentialRepository, AppUserMapper appUserMapper, PasswordEncoder passwordEncoder
+            JwtService jwtService,
+            RefreshTokenService refreshTokenService,
+            AppUserRepository appUserRepository, UserCredentialRepository userCredentialRepository, AppUserMapper appUserMapper, PasswordEncoder passwordEncoder
     ) {
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
+        this.refreshTokenService = refreshTokenService;
         this.appUserRepository = appUserRepository;
         this.userCredentialRepository = userCredentialRepository;
         this.appUserMapper = appUserMapper;
         this.passwordEncoder = passwordEncoder;
     }
 
-    public LoginResponse login(LoginRequest request) {
+    public AuthTokens login(LoginRequest request) {
 
         Authentication authentication =
                 authenticationManager.authenticate(
@@ -57,13 +60,61 @@ public class AuthService {
         AuthenticatedUser user =
                 (AuthenticatedUser) authentication.getPrincipal();
 
-        String token = jwtService.generateToken(
+        return issueTokens(
                 user.getUserId(),
                 user.getUsername(),
                 user.getTokenVersion()
         );
+    }
 
-        return new LoginResponse(token);
+    public AuthTokens refresh(String rawRefreshToken) {
+
+        RefreshTokenService.RotatedRefreshToken rotated =
+                refreshTokenService.rotate(rawRefreshToken);
+
+        AppUser user = appUserRepository.findById(rotated.userId())
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("User not found")
+                );
+
+        String accessToken = jwtService.generateToken(
+                user.getId(),
+                user.getEmail(),
+                user.getTokenVersion()
+        );
+
+        return new AuthTokens(
+                accessToken,
+                rotated.rawToken(),
+                rotated.expiresAt()
+        );
+    }
+
+    public void logout(String rawRefreshToken) {
+        if (rawRefreshToken != null && !rawRefreshToken.isBlank()) {
+            refreshTokenService.revokeByRawToken(rawRefreshToken);
+        }
+    }
+
+    private AuthTokens issueTokens(
+            UUID userId,
+            String email,
+            Integer tokenVersion
+    ) {
+        String accessToken = jwtService.generateToken(
+                userId,
+                email,
+                tokenVersion
+        );
+
+        RefreshTokenService.IssuedRefreshToken refreshToken =
+                refreshTokenService.issue(userId);
+
+        return new AuthTokens(
+                accessToken,
+                refreshToken.rawToken(),
+                refreshToken.expiresAt()
+        );
     }
 
     @Transactional
@@ -138,5 +189,7 @@ public class AuthService {
         );
 
         userCredentialRepository.save(credential);
+
+        refreshTokenService.revokeAllForUser(userId);
     }
 }

@@ -135,7 +135,7 @@ export async function createExerciseFocusVariation(
         focusBodyPartId: string
         name: string
         description: string
-        animationReference: string
+        animationReference: string | null
     },
 ): Promise<ExerciseFocusVariationResponse> {
     const response =
@@ -153,7 +153,7 @@ export async function updateExerciseFocusVariation(
     request: {
         name: string
         description: string
-        animationReference: string
+        animationReference: string | null
     },
 ): Promise<ExerciseFocusVariationResponse> {
     const response =

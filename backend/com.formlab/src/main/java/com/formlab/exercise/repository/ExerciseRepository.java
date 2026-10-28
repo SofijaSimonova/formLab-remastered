@@ -2,6 +2,7 @@ package com.formlab.exercise.repository;
 
 import com.formlab.exercise.entity.Exercise;
 import com.formlab.exercise.projection.ExerciseDetailProjection;
+import com.formlab.exercise.projection.ExerciseEquipmentReferenceProjection;
 import com.formlab.exercise.projection.ExerciseReferenceByExerciseProjection;
 import com.formlab.exercise.projection.ExerciseReferenceProjection;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -68,7 +69,8 @@ public interface ExerciseRepository extends JpaRepository<Exercise, UUID>, JpaSp
         e.name AS name,
         e.description AS description,
         e.instructions AS instructions,
-        e.trackingType AS trackingType
+        e.trackingType AS trackingType,
+        e.animationReference AS animationReference
     FROM Exercise e
     WHERE e.id = :id
     """)
@@ -92,13 +94,14 @@ public interface ExerciseRepository extends JpaRepository<Exercise, UUID>, JpaSp
     @Query("""
     SELECT
         equipment.id AS id,
-        equipment.name AS name
+        equipment.name AS name,
+        equipment.modelReference AS modelReference
     FROM Exercise e
     JOIN e.equipment equipment
     WHERE e.id = :exerciseId
     ORDER BY equipment.name
     """)
-    List<ExerciseReferenceProjection> findEquipmentProjections(
+    List<ExerciseEquipmentReferenceProjection> findEquipmentProjections(
             @Param("exerciseId") UUID exerciseId
     );
 

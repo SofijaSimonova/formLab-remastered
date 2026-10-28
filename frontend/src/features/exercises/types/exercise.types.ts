@@ -13,8 +13,9 @@ export interface ExerciseResponse {
     description: string
     instructions: string
     bodyParts: ReferenceResponse[]
-    equipment: ReferenceResponse[]
+    equipment: EquipmentReferenceResponse[]
     trackingType: ExerciseTrackingType
+    animationReference: string | null
     focusVariations: ExerciseFocusVariationResponse[]
 }
 
@@ -23,13 +24,19 @@ export interface ReferenceResponse {
     name: string
 }
 
+export interface EquipmentReferenceResponse {
+    id: string
+    name: string
+    modelReference: string | null
+}
+
 export interface ExerciseFocusVariationResponse {
     id: string
     exerciseId: string
     focusBodyPartId: string
     name: string
     description: string
-    animationReference: string
+    animationReference: string | null
 }
 
 export interface ExercisePageResponse {
@@ -58,6 +65,7 @@ export interface ExerciseFormValues {
     description: string
     instructions: string
     trackingType: ExerciseTrackingType
+    animationReference: string
     bodyPartIds: string[]
     equipmentIds: string[]
     tagIds: string[]
@@ -68,6 +76,7 @@ export interface CreateExerciseRequest {
     description: string
     instructions: string
     trackingType: ExerciseTrackingType
+    animationReference: string | null
     bodyPartIds: string[]
     equipmentIds: string[]
     tagIds: string[]
@@ -78,6 +87,7 @@ export interface UpdateExerciseRequest {
     description: string
     instructions: string
     trackingType: ExerciseTrackingType
+    animationReference: string | null
     bodyPartIds: string[]
     equipmentIds: string[]
     tagIds: string[]

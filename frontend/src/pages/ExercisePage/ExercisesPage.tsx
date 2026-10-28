@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 
-import './exercises.css'
+import './ExercisePage.css'
 import '../../components/shared.css'
 
 import { useDebounce } from '../../hooks/useDebounce'

@@ -8,7 +8,7 @@ interface UpdateExerciseFocusVariationVariables {
     request: {
         name: string
         description: string
-        animationReference: string
+        animationReference: string | null
     }
 }
 

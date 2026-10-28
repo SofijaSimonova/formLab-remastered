@@ -6,7 +6,11 @@ import {
     type ReactNode,
 } from 'react'
 
-import { login as loginApi } from './authApi'
+import {
+    login as loginApi,
+    logout as logoutApi,
+    refreshAccessToken,
+} from './authApi'
 import {
     getToken,
     removeToken,
@@ -18,6 +22,7 @@ import { queryClient } from '../../lib/queryClient'
 interface AuthContextValue {
     token: string | null
     isAuthenticated: boolean
+    authReady: boolean
     login: (email: string, password: string) => Promise<void>
     logout: () => void
 }
@@ -36,14 +41,37 @@ export function AuthProvider({
     const [token, setTokenState] = useState<string | null>(
         getToken()
     )
+    const [authReady, setAuthReady] = useState(false)
 
     const isAuthenticated = token !== null
 
+    // On load there's no access token in memory yet (it's never persisted),
+    // so we try a silent refresh against the HTTP-only refresh-token cookie.
+    // If a valid cookie exists, the session resumes transparently; if not,
+    // the user is simply treated as logged out.
     useEffect(() => {
-        if (!token) {
-            removeToken()
+        let cancelled = false
+
+        refreshAccessToken()
+            .then((response) => {
+                if (cancelled) return
+                setToken(response.token)
+                setTokenState(response.token)
+            })
+            .catch(() => {
+                if (cancelled) return
+                removeToken()
+                setTokenState(null)
+            })
+            .finally(() => {
+                if (cancelled) return
+                setAuthReady(true)
+            })
+
+        return () => {
+            cancelled = true
         }
-    }, [token])
+    }, [])
 
     async function login(
         email: string,
@@ -59,6 +87,11 @@ export function AuthProvider({
     }
 
     function logout(): void {
+        logoutApi().catch(() => {
+            // best-effort server-side revoke of the refresh-token family;
+            // the local session is cleared below regardless of the outcome
+        })
+
         queryClient.clear()
         removeToken()
         setTokenState(null)
@@ -69,6 +102,7 @@ export function AuthProvider({
             value={{
                 token,
                 isAuthenticated,
+                authReady,
                 login,
                 logout,
             }}

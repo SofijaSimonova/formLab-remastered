@@ -1,6 +1,7 @@
 package com.formlab.exercise.mapper;
 
 import com.formlab.exercise.dto.CreateExerciseRequest;
+import com.formlab.exercise.dto.EquipmentReferenceResponse;
 import com.formlab.exercise.dto.ExerciseListResponse;
 import com.formlab.exercise.dto.ExerciseResponse;
 import com.formlab.exercise.dto.ReferenceResponse;
@@ -37,5 +38,5 @@ public interface ExerciseMapper {
 
     ReferenceResponse toReferenceResponse(BodyPart bodyPart);
 
-    ReferenceResponse toReferenceResponse(Equipment equipment);
+    EquipmentReferenceResponse toReferenceResponse(Equipment equipment);
 }

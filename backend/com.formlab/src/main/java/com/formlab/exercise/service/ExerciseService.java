@@ -3,6 +3,7 @@ package com.formlab.exercise.service;
 import com.formlab.common.exception.BadRequestException;
 import com.formlab.common.exception.ResourceNotFoundException;
 import com.formlab.exercise.dto.*;
+import com.formlab.exercise.projection.ExerciseEquipmentReferenceProjection;
 import com.formlab.exercise.entity.BodyPart;
 import com.formlab.exercise.entity.Equipment;
 import com.formlab.exercise.entity.Exercise;
@@ -177,13 +178,14 @@ public class ExerciseService {
                         )
                         .toList();
 
-        List<ReferenceResponse> equipment =
+        List<EquipmentReferenceResponse> equipment =
                 exerciseRepository.findEquipmentProjections(id)
                         .stream()
                         .map(reference ->
-                                new ReferenceResponse(
+                                new EquipmentReferenceResponse(
                                         reference.getId(),
-                                        reference.getName()
+                                        reference.getName(),
+                                        reference.getModelReference()
                                 )
                         )
                         .toList();
@@ -211,6 +213,7 @@ public class ExerciseService {
                 bodyParts,
                 equipment,
                 exercise.getTrackingType(),
+                exercise.getAnimationReference(),
                 focusVariations
         );
     }

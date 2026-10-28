@@ -9,7 +9,7 @@ interface CreateExerciseFocusVariationVariables {
         focusBodyPartId: string
         name: string
         description: string
-        animationReference: string
+        animationReference: string | null
     }
 }
 
