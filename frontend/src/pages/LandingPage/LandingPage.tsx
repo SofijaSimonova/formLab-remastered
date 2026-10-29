@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import barbellSquatHero from '../../assets/barbell-squat-hero.png'
 import './LandingPage.css'
 
 export function LandingPage() {
@@ -107,38 +108,11 @@ export function LandingPage() {
                                     <span>✓ Controlled descent</span>
                                 </div>
 
-                                <div className="landing-squat-model">
-                                    <div className="landing-model-head" />
-                                    <div className="landing-model-torso" />
-
-                                    <div className="landing-model-arm landing-model-arm-left" />
-                                    <div className="landing-model-arm landing-model-arm-right" />
-
-                                    <div className="landing-barbell">
-                                        <span />
-                                        <div />
-                                        <span />
-                                    </div>
-
-                                    <div className="landing-model-leg landing-model-leg-left" />
-                                    <div className="landing-model-leg landing-model-leg-right" />
-
-                                    <div className="landing-model-foot landing-model-foot-left" />
-                                    <div className="landing-model-foot landing-model-foot-right" />
-                                </div>
-
-                                <div className="landing-movement-arrow landing-arrow-left">
-                                    ↓
-                                </div>
-
-                                <div className="landing-movement-arrow landing-arrow-right">
-                                    ↓
-                                </div>
-
-                                <div className="landing-joint landing-joint-shoulder-left" />
-                                <div className="landing-joint landing-joint-shoulder-right" />
-                                <div className="landing-joint landing-joint-knee-left" />
-                                <div className="landing-joint landing-joint-knee-right" />
+                                <img
+                                    className="landing-hero-image"
+                                    src={barbellSquatHero}
+                                    alt="Character performing a barbell back squat"
+                                />
 
                                 <div className="landing-set-panel">
                                     <div className="landing-set-panel-heading">

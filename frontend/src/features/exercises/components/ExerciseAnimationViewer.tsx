@@ -689,16 +689,45 @@ function ExerciseCharacter({
      * BOX POSITION
      * =========================
      *
-     * The box rests on the floor.
-     * Blender y = 0.78 (depth) is
-     * three.js z = -0.78.
+     * The box rests on the floor, so
+     * its height always follows the
+     * measured floor. Its x/z come
+     * from an Attachment_Box empty in
+     * the animation GLB (Blender
+     * y = 0.78 (depth) is three.js
+     * z = -0.78). Animations without
+     * that empty use the default
+     * below.
      */
+
+    const boxAttachment =
+        animationSource.scene.getObjectByName(
+            'Attachment_Box',
+        )
+
+    const boxAttachmentPosition =
+        useMemo(() => {
+            if (!boxAttachment) {
+                return null
+            }
+
+            animationSource.scene.updateMatrixWorld(
+                true,
+            )
+
+            return boxAttachment.getWorldPosition(
+                new THREE.Vector3(),
+            )
+        }, [
+            animationSource.scene,
+            boxAttachment,
+        ])
 
     const BOX_POSITION:
         [number, number, number] = [
-        0,
+        boxAttachmentPosition?.x ?? 0,
         floorY ?? MAX_FLOOR_Y,
-        -0.78,
+        boxAttachmentPosition?.z ?? -0.78,
     ]
 
     const BOX_ROTATION:

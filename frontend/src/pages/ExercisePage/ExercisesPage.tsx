@@ -139,8 +139,6 @@ export function ExercisesPage() {
                                     {isFetchingNextPage
                                         ? 'Loading...'
                                         : 'Load More Entries'}
-
-                                    <span>⌄</span>
                                 </button>
                             )}
 

@@ -125,8 +125,6 @@ export function HistoryPage() {
                     {isFetchingNextPage
                         ? 'Loading...'
                         : 'Load More'}
-
-                    <span>⌄</span>
                 </button>
             )}
         </div>

@@ -351,230 +351,26 @@
 
 
 /* =========================================================
-   CSS MODEL
+   HERO IMAGE
    ========================================================= */
 
-.landing-squat-model {
+.landing-hero-image {
     position: absolute;
 
     left: 50%;
-    top: 53%;
+    top: 62%;
 
-    width: 150px;
-    height: 230px;
+    width: min(66%, 300px);
+    height: auto;
 
     transform: translate(-50%, -50%);
+
+    object-fit: contain;
+    pointer-events: none;
+
+    filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55));
 }
 
-.landing-model-head {
-    position: absolute;
-
-    width: 30px;
-    height: 30px;
-
-    left: 60px;
-    top: 0;
-
-    border-radius: 50%;
-
-    background: #8b919d;
-
-    box-shadow:
-            0 0 20px rgba(173, 198, 255, 0.25);
-}
-
-.landing-model-torso {
-    position: absolute;
-
-    left: 48px;
-    top: 30px;
-
-    width: 55px;
-    height: 78px;
-
-    border-radius: 45% 45% 30% 30%;
-
-    background: linear-gradient(
-            90deg,
-            #565c68,
-            #a2a7b0,
-            #555b67
-    );
-
-    transform: rotate(-3deg);
-}
-
-.landing-model-arm {
-    position: absolute;
-
-    width: 70px;
-    height: 13px;
-
-    top: 43px;
-
-    border-radius: 10px;
-
-    background: #737986;
-}
-
-.landing-model-arm-left {
-    left: -10px;
-    transform: rotate(18deg);
-}
-
-.landing-model-arm-right {
-    right: -10px;
-    transform: rotate(-18deg);
-}
-
-.landing-barbell {
-    position: absolute;
-
-    left: -35px;
-    top: 37px;
-
-    width: 220px;
-    height: 5px;
-
-    background: #adb2bb;
-
-    box-shadow: 0 0 10px rgba(173, 198, 255, 0.35);
-}
-
-.landing-barbell div {
-    position: absolute;
-
-    left: 70px;
-    top: -7px;
-
-    width: 80px;
-    height: 19px;
-
-    border: 2px solid #737986;
-    border-radius: 3px;
-}
-
-.landing-barbell span {
-    position: absolute;
-
-    top: -10px;
-
-    width: 10px;
-    height: 25px;
-
-    background: #444952;
-}
-
-.landing-barbell span:first-child {
-    left: -5px;
-}
-
-.landing-barbell span:last-child {
-    right: -5px;
-}
-
-.landing-model-leg {
-    position: absolute;
-
-    top: 95px;
-
-    width: 25px;
-    height: 100px;
-
-    border-radius: 14px;
-
-    background: linear-gradient(
-            90deg,
-            #505661,
-            #969ca6,
-            #4e545f
-    );
-}
-
-.landing-model-leg-left {
-    left: 47px;
-    transform: rotate(30deg);
-}
-
-.landing-model-leg-right {
-    left: 76px;
-    transform: rotate(-30deg);
-}
-
-.landing-model-foot {
-    position: absolute;
-
-    width: 45px;
-    height: 13px;
-
-    bottom: 13px;
-
-    border-radius: 8px;
-
-    background: #555b66;
-}
-
-.landing-model-foot-left {
-    left: 10px;
-    transform: rotate(-8deg);
-}
-
-.landing-model-foot-right {
-    right: 10px;
-    transform: rotate(8deg);
-}
-
-.landing-joint {
-    position: absolute;
-
-    width: 8px;
-    height: 8px;
-
-    border-radius: 50%;
-
-    background: #adc6ff;
-
-    box-shadow: 0 0 12px #adc6ff;
-}
-
-.landing-joint-shoulder-left {
-    left: 43%;
-    top: 42%;
-}
-
-.landing-joint-shoulder-right {
-    left: 57%;
-    top: 42%;
-}
-
-.landing-joint-knee-left {
-    left: 45%;
-    bottom: 31%;
-}
-
-.landing-joint-knee-right {
-    left: 55%;
-    bottom: 31%;
-}
-
-.landing-movement-arrow {
-    position: absolute;
-
-    color: #adc6ff;
-
-    font-family: "JetBrains Mono", monospace;
-    font-size: 24px;
-}
-
-.landing-arrow-left {
-    left: 36%;
-    top: 42%;
-}
-
-.landing-arrow-right {
-    right: 36%;
-    top: 42%;
-}
 
 .landing-set-panel {
     position: absolute;

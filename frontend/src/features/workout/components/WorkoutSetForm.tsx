@@ -26,6 +26,7 @@ export function WorkoutSetForm({
         register,
         handleSubmit,
         reset,
+        setFocus,
         formState: { errors },
     } = useForm<WorkoutSetFormValues>({
         resolver: zodResolver(
@@ -55,10 +56,23 @@ export function WorkoutSetForm({
     ) {
         await onSubmit(values)
 
-        reset({
-            weight: '',
-            reps: '',
-        })
+        /*
+         * keepFieldsRef stops reset() from clearing react-hook-form's field
+         * registry, otherwise setFocus() has no field to focus.
+         */
+        reset(
+            {
+                weight: '',
+                reps: '',
+            },
+            { keepFieldsRef: true },
+        )
+
+        setFocus(
+            isWeightBased
+                ? 'weight'
+                : 'reps',
+        )
     }
 
     return (

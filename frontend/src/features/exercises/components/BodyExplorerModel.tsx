@@ -22,6 +22,7 @@ const BODY_PART_POSITIONS: Record<
     [number, number, number]
 > = {
     chest: [-0.06, 1.18, 0],
+    core: [0, 1.0, 0],
     back: [0, 1.30, 0],
 
     shoulders: [0.14, 1.27, 0],
