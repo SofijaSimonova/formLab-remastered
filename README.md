@@ -18,7 +18,7 @@ FormLab is a full-stack fitness platform for learning proper exercise form throu
 
 - **Backend:** Spring Boot, JPA (Hibernate), Spring Security (JWT), Redis, Kafka
 - **AI service:** Spring Boot, Google Gemini
-- **Frontend:** React, TypeScript, React Three Fiber (Three.js), Tailwind
+- **Frontend:** React, TypeScript, React Three Fiber (Three.js)
 - **Database:** PostgreSQL (Supabase migrations)
 - **3D:** Blender (model prep), Mixamo (animation sources)
 
