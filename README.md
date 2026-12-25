@@ -1,6 +1,6 @@
 # 🏋️ FormLab
 
-FormLab is a full-stack fitness platform for learning proper exercise form through interactive 3D animations, planning workouts, and tracking progress with AI-powered recommendations.
+FormLab is a full-stack fitness platform for learning proper exercise form through interactive 3D animations, planning workouts, and tracking progress with AI-powered analysis.
 
 ---
 
