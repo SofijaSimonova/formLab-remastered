@@ -56,33 +56,29 @@ public class TrendAnalysisService {
             return TrendDirection.INSUFFICIENT_DATA;
         }
 
-        BigDecimal firstValue =
-                validPoints.getFirst().value();
+        /*
+         * The step-by-step check always runs, so large swings are
+         * detected even when the series ends where it started.
+         */
+        TrendDirection stepDirection =
+                determineDirectionFromPoints(validPoints);
 
-        BigDecimal lastValue =
-                validPoints.getLast().value();
-
-        if (firstValue.compareTo(BigDecimal.ZERO) == 0) {
-            return TrendDirection.INSUFFICIENT_DATA;
+        if (stepDirection != null) {
+            return stepDirection;
         }
 
-        BigDecimal percentageChange =
-                lastValue.subtract(firstValue)
-                        .divide(
-                                firstValue,
-                                4,
-                                RoundingMode.HALF_UP
-                        );
-
-        if (percentageChange.abs()
-                .compareTo(SIGNIFICANT_CHANGE) < 0) {
-
-            return TrendDirection.STABLE;
-        }
-
-        return determineDirectionFromPoints(validPoints);
+        /*
+         * No single significant step: fall back to the overall change,
+         * so slow, steady progress (e.g. +1.5 % per session) is still
+         * recognised as improving or declining.
+         */
+        return determineOverallDirection(validPoints);
     }
 
+    /**
+     * Counts significant (>= 2 %) rises and drops between consecutive
+     * points. Returns null when no step was significant.
+     */
     private TrendDirection determineDirectionFromPoints(
             List<StrengthProgressPoint> points
     ) {
@@ -96,6 +92,11 @@ public class TrendAnalysisService {
 
             BigDecimal current =
                     points.get(i).value();
+
+            // A zero value cannot be a base for a percentage change.
+            if (previous.compareTo(BigDecimal.ZERO) == 0) {
+                continue;
+            }
 
             BigDecimal percentageChange =
                     current.subtract(previous)
@@ -126,6 +127,39 @@ public class TrendAnalysisService {
         }
 
         if (decreases > 0) {
+            return TrendDirection.DECLINING;
+        }
+
+        return null;
+    }
+
+    private TrendDirection determineOverallDirection(
+            List<StrengthProgressPoint> points
+    ) {
+        BigDecimal firstValue =
+                points.getFirst().value();
+
+        BigDecimal lastValue =
+                points.getLast().value();
+
+        if (firstValue.compareTo(BigDecimal.ZERO) == 0) {
+            return TrendDirection.INSUFFICIENT_DATA;
+        }
+
+        BigDecimal percentageChange =
+                lastValue.subtract(firstValue)
+                        .divide(
+                                firstValue,
+                                4,
+                                RoundingMode.HALF_UP
+                        );
+
+        if (percentageChange.compareTo(SIGNIFICANT_CHANGE) >= 0) {
+            return TrendDirection.IMPROVING;
+        }
+
+        if (percentageChange.negate()
+                .compareTo(SIGNIFICANT_CHANGE) >= 0) {
             return TrendDirection.DECLINING;
         }
 
